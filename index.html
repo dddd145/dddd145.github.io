@@ -2,7 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <title>Kairi | Portfolio</title>
+    <title>MONAD JOKMA | Portfolio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,103 +19,166 @@
     <div class="bg-grid" id="bgGrid" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
 
-    <!-- スクロール進捗バー -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <!-- オープニング演出 -->
+    <!-- 初回ロード（ブート画面） -->
     <div class="intro-curtain" id="introCurtain" aria-hidden="true">
-      <div class="intro-terminal">
-        <span class="intro-prompt">&gt;</span>
-        <span class="intro-text" id="introText"></span>
-        <span class="intro-cursor">_</span>
+      <div class="boot-box">
+        <div class="boot-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="boot-title">MONAD_OS v3.0 — BOOT SEQUENCE</span>
+        </div>
+        <div class="boot-logs" id="bootLogs"></div>
+        <div class="boot-progress-wrap">
+          <div class="boot-progress-bar" id="bootProgressBar"></div>
+        </div>
       </div>
     </div>
 
+    <!-- ヘッダーナビ -->
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#" class="logo">
-          <span class="logo-dot"></span>Kairi
-        </a>
-        <nav class="nav" id="navMenu">
-          <a href="#about" class="nav-link active">About</a>
-          <a href="#works" class="nav-link">Works</a>
-          <a href="#skills" class="nav-link">Skills</a>
-          <a href="#certifications" class="nav-link">Certifications</a>
-          <a href="#contact" class="nav-link">Contact</a>
+        <button type="button" class="logo" id="logoHome" title="cd ~/about">
+          <span class="logo-dot"></span>MONAD JOKMA
+        </button>
+        <nav class="nav" id="navMenu" aria-label="ページ切り替え">
+          <button type="button" class="nav-btn active" data-page="about" data-cmd="cd ~/about">
+            <span class="nav-idx">01</span>About
+          </button>
+          <button type="button" class="nav-btn" data-page="works" data-cmd="ls -la ~/works">
+            <span class="nav-idx">02</span>Works
+          </button>
+          <button type="button" class="nav-btn" data-page="skills" data-cmd="cat ~/skills.json">
+            <span class="nav-idx">03</span>Skills
+          </button>
+          <button type="button" class="nav-btn" data-page="certifications" data-cmd="cat ~/certs.log">
+            <span class="nav-idx">04</span>Certifications
+          </button>
+          <button type="button" class="nav-btn" data-page="logs" data-cmd="tail -n 10 ~/logs.txt">
+            <span class="nav-idx">05</span>Logs
+          </button>
         </nav>
       </div>
     </header>
 
-    <main class="container">
-      <!-- Hero / Profile -->
-      <section id="about" class="hero">
-        <div class="hero-content">
-          <div class="status-pill reveal" style="--delay: 0.05s">
-            <span class="status-dot"></span>
-            <span>OMUCT / Intelligent Information Course 2nd Year</span>
+    <main class="container main-shell">
+      <!-- 常駐コマンドラインバー（クリック遷移と連動＋手打ちにも対応） -->
+      <section class="terminal-bar" aria-label="コマンドライン操作バー">
+        <div class="terminal-bar-top">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
           </div>
-
-          <h1 class="hero-title reveal" style="--delay: 0.15s">
-            <span class="gradient-text">Kairi</span>
-            <span class="hero-en scramble-text" data-value="Kairi">Kairi</span>
-          </h1>
-
-          <div class="hero-typing reveal" style="--delay: 0.2s">
-            <span class="typing-prefix">$ role --current </span>
-            <span id="roleTyping"></span><span class="typing-cursor">|</span>
-          </div>
-
-          <p class="hero-bio reveal" style="--delay: 0.25s">
-            大阪府出身。大阪公立大学工業高等専門学校 知能情報コース 2年。<br />
-            Pythonを用いたデスクトップツール・Webアプリの実装やアルゴリズム開発、Unity (C#) によるゲーム制作に取り組んでいます。
-          </p>
-
-          <div class="hero-links reveal" style="--delay: 0.35s">
-            <a href="https://github.com/dddd145" target="_blank" rel="noopener" class="btn btn-primary">
-              <span>GitHub (@dddd145)</span>
-              <span class="btn-arrow">↗</span>
-            </a>
-            <a href="mailto:k.kairi727@gmail.com" class="btn btn-secondary">
-              <span>k.kairi727@gmail.com</span>
-            </a>
-          </div>
+          <span class="terminal-path" id="currentPath">monad@omuct-3rd:~/about</span>
+          <span class="terminal-hint">タブクリック or <code>help</code> + Enter</span>
         </div>
 
-        <div class="hero-visual reveal" id="heroParallax" style="--delay: 0.25s">
-          <div class="profile-icon-container" id="sushiOrbitZone" title="Click sushi to launch / Scroll to spin / Double-click icon to burst">
-            <div class="orbit-ring"></div>
-            <img src="img/icon.png" alt="Kairi" class="icon" id="profileIcon" />
-            <div class="sushi-belt" id="sushiBelt">
-              <img src="img/sushis/sushi1.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi2.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi3.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi4.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi5.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi6.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi7.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi8.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi9.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi10.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi11.png" alt="sushi" class="sushi-item" />
-              <img src="img/sushis/sushi12.png" alt="sushi" class="sushi-item" />
+        <form class="terminal-prompt-line" id="cliForm" autocomplete="off">
+          <span class="prompt-user">$</span>
+          <input
+            type="text"
+            id="cliInput"
+            class="cli-input"
+            placeholder="about / works / skills / certs / logs / sushi / help"
+            aria-label="コマンド入力"
+          />
+          <span class="exec-badge" id="execBadge">READY</span>
+        </form>
+
+        <div class="cmd-loader" aria-hidden="true">
+          <div class="cmd-loader-fill" id="cmdLoaderFill"></div>
+        </div>
+
+        <div class="cli-feedback" id="cliFeedback" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- 01: About（Contactを統合） -->
+      <section id="page-about" class="page-view is-active" aria-label="About">
+        <div class="hero">
+          <div class="hero-content">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span>OMUCT / Intelligent Information Course 3rd Year</span>
             </div>
-            <span class="sushi-hint">Click sushi / Wheel spin</span>
+
+            <h1 class="hero-title">
+              <span class="gradient-text">MONAD JOKMA</span>
+              <span class="hero-en scramble-text" data-value="Developer & Game Creator">Developer &amp; Game Creator</span>
+            </h1>
+
+            <div class="hero-typing">
+              <span class="typing-prefix">$ role --current </span>
+              <span id="roleTyping"></span><span class="typing-cursor">|</span>
+            </div>
+
+            <p class="hero-bio">
+              大阪府出身。大阪公立大学工業高等専門学校 知能情報コース 3年。<br />
+              Pythonを用いたデスクトップツール・Webアプリの実装やアルゴリズム開発、Unity (C#) によるゲーム制作に取り組んでいます。
+            </p>
+
+            <!-- About内に統合したContact -->
+            <div class="about-contact-box">
+              <div class="about-contact-label">// CONTACT</div>
+              <div class="hero-links">
+                <a href="https://github.com/dddd145" target="_blank" rel="noopener" class="btn btn-primary">
+                  <span>GitHub (@dddd145)</span>
+                  <span class="btn-arrow">↗</span>
+                </a>
+                <a href="mailto:k.kairi727@gmail.com" class="btn btn-secondary">
+                  <span>k.kairi727@gmail.com</span>
+                </a>
+                <button type="button" class="btn btn-ghost" id="copyEmailBtn">
+                  <span>Copy Email</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- クリックでコマンド遷移できるクイックボタン -->
+            <div class="quick-commands">
+              <span class="qc-label">Quick exec:</span>
+              <button type="button" class="qc-chip" data-run="works">ls ~/works</button>
+              <button type="button" class="qc-chip" data-run="skills">cat ~/skills.json</button>
+              <button type="button" class="qc-chip" data-run="certs">cat ~/certs.log</button>
+              <button type="button" class="qc-chip" data-run="logs">tail ~/logs.txt</button>
+            </div>
+          </div>
+
+          <div class="hero-visual" id="heroParallax">
+            <div class="profile-icon-container" id="sushiOrbitZone" title="Click sushi to launch / Scroll to spin / Double-click icon to burst">
+              <div class="orbit-ring"></div>
+              <img src="img/icon.png" alt="MONAD JOKMA" class="icon" id="profileIcon" />
+              <div class="sushi-belt" id="sushiBelt">
+                <img src="img/sushis/sushi1.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi2.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi3.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi4.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi5.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi6.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi7.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi8.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi9.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi10.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi11.png" alt="sushi" class="sushi-item" />
+                <img src="img/sushis/sushi12.png" alt="sushi" class="sushi-item" />
+              </div>
+              <span class="sushi-hint">Click sushi / Wheel spin</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Works -->
-      <section id="works" class="section">
-        <div class="section-header reveal">
+      <!-- 02: Works -->
+      <section id="page-works" class="page-view" aria-label="Works">
+        <div class="section-header">
           <div>
             <span class="section-kicker scramble-text" data-value="SELECTED PROJECTS">SELECTED PROJECTS</span>
             <h2 class="scramble-text" data-value="Works">Works</h2>
           </div>
-          <span class="section-num">01</span>
+          <span class="section-num">02</span>
         </div>
 
-        <!-- タグ絞り込みバー -->
-        <div class="filter-bar reveal" id="filterBar">
+        <div class="filter-bar" id="filterBar">
           <button type="button" class="filter-btn active" data-filter="all">All</button>
           <button type="button" class="filter-btn" data-filter="Python">Python</button>
           <button type="button" class="filter-btn" data-filter="JavaScript">JavaScript</button>
@@ -125,8 +188,7 @@
         </div>
 
         <div class="works-grid" id="worksGrid">
-
-          <article class="work-card tilt-card reveal" data-tags="Python,Algorithm,CLI,Game Dev">
+          <article class="work-card tilt-card" data-tags="Python,Algorithm,CLI,Game Dev">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_souls.png" alt="Souls Types" />
@@ -146,8 +208,8 @@
               </ul>
             </div>
           </article>
-          
-          <article class="work-card tilt-card reveal" data-tags="Web App,Task Management,JavaScript">
+
+          <article class="work-card tilt-card" data-tags="Web App,Task Management,JavaScript">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img
@@ -175,7 +237,7 @@
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal" data-tags="Python,PySide6,OpenCV">
+          <article class="work-card tilt-card" data-tags="Python,PySide6,OpenCV">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_paint.png" alt="お絵描きソフト" />
@@ -196,7 +258,7 @@
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal" data-tags="Python,pygame,Game Dev">
+          <article class="work-card tilt-card" data-tags="Python,pygame,Game Dev">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_cr.png" alt="Command Runner" />
@@ -217,7 +279,7 @@
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal" data-tags="Python,pygame,Simulation">
+          <article class="work-card tilt-card" data-tags="Python,pygame,Simulation">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_clock.png" alt="超高速時計シミュレーション" />
@@ -238,7 +300,7 @@
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal" data-tags="Python,Algorithm,CLI,Game Dev">
+          <article class="work-card tilt-card" data-tags="Python,Algorithm,CLI,Game Dev">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_maze.png" alt="自動生成型コンソール迷路ゲーム" />
@@ -259,7 +321,7 @@
             </div>
           </article>
 
-          <article class="work-card tilt-card reveal" data-tags="Python,Google Colab,CLI,Game Dev">
+          <article class="work-card tilt-card" data-tags="Python,Google Colab,CLI,Game Dev">
             <div class="card-spotlight"></div>
             <div class="work-thumb">
               <img src="img/work_colab.png" alt="対話型コンソールRPGゲーム" />
@@ -282,18 +344,18 @@
         </div>
       </section>
 
-      <!-- Skills -->
-      <section id="skills" class="section">
-        <div class="section-header reveal">
+      <!-- 03: Skills -->
+      <section id="page-skills" class="page-view" aria-label="Skills">
+        <div class="section-header">
           <div>
             <span class="section-kicker scramble-text" data-value="TECHNICAL STACK">TECHNICAL STACK</span>
             <h2 class="scramble-text" data-value="Skills">Skills</h2>
           </div>
-          <span class="section-num">02</span>
+          <span class="section-num">03</span>
         </div>
 
         <div class="skills-layout">
-          <div class="skill-group reveal">
+          <div class="skill-group">
             <h3>Languages</h3>
             <dl class="skill-list">
               <div class="skill-item">
@@ -306,11 +368,11 @@
               </div>
               <div class="skill-item">
                 <dt>HTML / CSS / JavaScript</dt>
-                <dd>高専2年の授業や個人でのWebアプリ制作を通じて実践的に学習中。</dd>
+                <dd>高専の授業や個人でのWebアプリ制作を通じて実践的に学習中。</dd>
               </div>
               <div class="skill-item">
                 <dt>Arduino (C/C++)</dt>
-                <dd>高専2年のマイクロコンピュータの授業で電子工作・制御の基礎を習得。</dd>
+                <dd>マイクロコンピュータの授業で電子工作・制御の基礎を習得。</dd>
               </div>
               <div class="skill-item">
                 <dt>Java / SQL</dt>
@@ -323,8 +385,8 @@
             </dl>
           </div>
 
-          <div class="skill-group reveal" style="--delay: 0.1s">
-            <h3>Tools & Environment</h3>
+          <div class="skill-group">
+            <h3>Tools &amp; Environment</h3>
             <dl class="skill-list">
               <div class="skill-item">
                 <dt>Visual Studio Code</dt>
@@ -351,53 +413,53 @@
         </div>
       </section>
 
-      <!-- Certifications -->
-      <section id="certifications" class="section">
-        <div class="section-header reveal">
+      <!-- 04: Certifications -->
+      <section id="page-certifications" class="page-view" aria-label="Certifications">
+        <div class="section-header">
           <div>
             <span class="section-kicker scramble-text" data-value="QUALIFICATIONS">QUALIFICATIONS</span>
             <h2 class="scramble-text" data-value="Certifications">Certifications</h2>
           </div>
-          <span class="section-num">03</span>
+          <span class="section-num">04</span>
         </div>
 
         <ul class="cert-list">
-          <li class="cert-item reveal">
+          <li class="cert-item">
             <span class="cert-date">2026.10</span>
             <div class="cert-info">
               <h3>危険物取扱者 乙種第4類</h3>
               <p>ガソリン、灯油、軽油などの引火性液体の取り扱いおよび安全管理に関する国家資格。</p>
             </div>
           </li>
-          <li class="cert-item reveal">
+          <li class="cert-item">
             <span class="cert-date">2026.01</span>
             <div class="cert-info">
               <h3>ガス溶接技能講習</h3>
               <p>可燃性ガス及び酸素を用いた金属の溶接・切断業務に関する労働安全衛生法に基づく技能講習を修了。</p>
             </div>
           </li>
-          <li class="cert-item reveal">
+          <li class="cert-item">
             <span class="cert-date">2026.01</span>
             <div class="cert-info">
               <h3>アーク溶接技能講習</h3>
               <p>アーク溶接機の操作方法および感電防止等の安全衛生に関する特別教育・技能講習を修了。</p>
             </div>
           </li>
-          <li class="cert-item reveal">
+          <li class="cert-item">
             <span class="cert-date">2026.01</span>
             <div class="cert-info">
               <h3>日本漢字能力検定 2級</h3>
               <p>常用漢字の読み書きと文章内での適切な運用能力を習得。</p>
             </div>
           </li>
-          <li class="cert-item reveal">
+          <li class="cert-item">
             <span class="cert-date">2026.01</span>
             <div class="cert-info">
               <h3>実用英語技能検定 準2級</h3>
               <p>高校中級程度の英語理解力および表現力を習得。</p>
             </div>
           </li>
-          <li class="cert-item reveal">
+          <li class="cert-item">
             <span class="cert-date">2025.11</span>
             <div class="cert-info">
               <h3>ITパスポート試験 (IP)</h3>
@@ -407,74 +469,303 @@
         </ul>
       </section>
 
-      <!-- Contact -->
-      <section id="contact" class="section contact-section">
-        <div class="section-header reveal">
+      <!-- 05: Logs -->
+      <section id="page-logs" class="page-view" aria-label="Logs">
+        <div class="section-header">
           <div>
-            <span class="section-kicker scramble-text" data-value="GET IN TOUCH">GET IN TOUCH</span>
-            <h2 class="scramble-text" data-value="Contact">Contact</h2>
+            <span class="section-kicker scramble-text" data-value="DEV NOTES &amp; MEMOS">DEV NOTES &amp; MEMOS</span>
+            <h2 class="scramble-text" data-value="Logs">Logs</h2>
           </div>
-          <span class="section-num">04</span>
+          <span class="section-num">05</span>
         </div>
-        <p class="contact-lead reveal">制作物に関するご質問やご連絡は、メールまたはGitHubよりお願いいたします。</p>
-        <div class="contact-links reveal">
-          <a href="mailto:k.kairi727@gmail.com" class="contact-card tilt-card">
+
+        <div class="logs-grid">
+          <article class="log-card tilt-card">
             <div class="card-spotlight"></div>
-            <span class="contact-label">Email</span>
-            <span class="contact-value">k.kairi727@gmail.com ↗</span>
-          </a>
-          <a href="https://github.com/dddd145" target="_blank" rel="noopener" class="contact-card tilt-card">
+            <span class="log-tag">[STATUS // 3RD YEAR]</span>
+            <h3>高専3年目の現在地</h3>
+            <p>Pythonでのツール・ゲーム制作を軸にしつつ、Web系やマイコン・シミュレーションにも手を広げながら実験的な制作を継続中。</p>
+          </article>
+
+          <article class="log-card tilt-card">
             <div class="card-spotlight"></div>
-            <span class="contact-label">GitHub</span>
-            <span class="contact-value">github.com/dddd145 ↗</span>
-          </a>
+            <span class="log-tag">[GAME &amp; SIM]</span>
+            <h3>ルールを少しズラす面白さ</h3>
+            <p>ランダムキーガードの「Souls Types」やコマンド入力アクション、時計の針の先端速度など、ちょっと変わった挙動や制約を作るのが好き。</p>
+          </article>
+
+          <article class="log-card tilt-card">
+            <div class="card-spotlight"></div>
+            <span class="log-tag">[OFFLINE / FIELD]</span>
+            <h3>コード以外の引き出し</h3>
+            <p>情報系でありながら危険物乙4やガス・アーク溶接などの資格も取得。机上の実装だけでなくリアルな現場・物理の感覚も大切にしている。</p>
+          </article>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container">
-        <p>&copy; 2026 Kairi</p>
+      <div class="container footer-inner">
+        <p>&copy; 2026 MONAD JOKMA</p>
+        <span class="footer-status" id="footerPageIndicator">ACTIVE_VIEW: ~/about</span>
       </div>
     </footer>
 
     <script>
-      // 1. オープニング演出
+      // =========================================================
+      // 1. 初回ブート画面（ロード演出）
+      // =========================================================
       (function () {
         const curtain = document.getElementById("introCurtain");
-        const textEl = document.getElementById("introText");
-        const command = "init kairi.portfolio --physics --scramble";
-        let i = 0;
+        const logsEl = document.getElementById("bootLogs");
+        const barEl = document.getElementById("bootProgressBar");
 
-        function typeChar() {
-          if (i < command.length) {
-            textEl.textContent += command.charAt(i);
-            i++;
-            setTimeout(typeChar, 18);
-          } else {
-            setTimeout(() => {
-              curtain.classList.add("is-hidden");
-              document.body.classList.add("is-loaded");
-            }, 200);
-          }
+        const bootLines = [
+          "[ OK ] Initializing MONAD_OS v3.0 (3rd Year Build)...",
+          "[ OK ] Mounting user profile: MONAD JOKMA",
+          "[ OK ] Loading modules: about, works, skills, certs, logs",
+          "[ OK ] Starting sushi physics daemon...",
+          "[READY] Entering interactive shell."
+        ];
+
+        function finishBoot() {
+          curtain.classList.add("is-hidden");
+          document.body.classList.add("is-loaded");
         }
 
-        if (sessionStorage.getItem("introPlayed")) {
+        if (sessionStorage.getItem("monadBooted")) {
           curtain.style.display = "none";
           document.body.classList.add("is-loaded");
-        } else {
-          sessionStorage.setItem("introPlayed", "1");
-          setTimeout(typeChar, 100);
+          return;
         }
+        sessionStorage.setItem("monadBooted", "1");
+
+        let idx = 0;
+        function stepBoot() {
+          if (idx < bootLines.length) {
+            const line = document.createElement("div");
+            line.className = "boot-line";
+            line.textContent = bootLines[idx];
+            logsEl.appendChild(line);
+            idx++;
+            barEl.style.width = `${(idx / bootLines.length) * 100}%`;
+            setTimeout(stepBoot, 170);
+          } else {
+            setTimeout(finishBoot, 260);
+          }
+        }
+        setTimeout(stepBoot, 120);
       })();
 
-      // 2. ヒーローのタイピングローテーション
+      // =========================================================
+      // 2. コマンドライン風ページ遷移システム
+      // =========================================================
+      (function () {
+        const pages = {
+          about: {
+            el: document.getElementById("page-about"),
+            path: "monad@omuct-3rd:~/about",
+            defaultCmd: "cd ~/about",
+            label: "~/about"
+          },
+          works: {
+            el: document.getElementById("page-works"),
+            path: "monad@omuct-3rd:~/works",
+            defaultCmd: "ls -la ~/works",
+            label: "~/works"
+          },
+          skills: {
+            el: document.getElementById("page-skills"),
+            path: "monad@omuct-3rd:~/skills",
+            defaultCmd: "cat ~/skills.json",
+            label: "~/skills"
+          },
+          certifications: {
+            el: document.getElementById("page-certifications"),
+            path: "monad@omuct-3rd:~/certs",
+            defaultCmd: "cat ~/certs.log",
+            label: "~/certs"
+          },
+          logs: {
+            el: document.getElementById("page-logs"),
+            path: "monad@omuct-3rd:~/logs",
+            defaultCmd: "tail -n 10 ~/logs.txt",
+            label: "~/logs"
+          }
+        };
+
+        const navBtns = document.querySelectorAll(".nav-btn");
+        const cliForm = document.getElementById("cliForm");
+        const cliInput = document.getElementById("cliInput");
+        const currentPathEl = document.getElementById("currentPath");
+        const execBadge = document.getElementById("execBadge");
+        const loaderFill = document.getElementById("cmdLoaderFill");
+        const feedbackEl = document.getElementById("cliFeedback");
+        const footerIndicator = document.getElementById("footerPageIndicator");
+
+        let currentPage = "about";
+        let isTransitioning = false;
+
+        function setFeedback(msg, isError = false) {
+          feedbackEl.textContent = msg;
+          feedbackEl.classList.toggle("is-error", isError);
+        }
+
+        function typeCommandIntoInput(cmdText, done) {
+          cliInput.value = "";
+          let i = 0;
+          function tick() {
+            if (i < cmdText.length) {
+              cliInput.value += cmdText.charAt(i);
+              i++;
+              setTimeout(tick, 18);
+            } else if (done) {
+              done();
+            }
+          }
+          tick();
+        }
+
+        function navigateTo(pageKey, customCmdText) {
+          const target = pages[pageKey];
+          if (!target || isTransitioning) return;
+
+          isTransitioning = true;
+          const cmdToShow = customCmdText || target.defaultCmd;
+
+          execBadge.textContent = "RUNNING";
+          execBadge.classList.add("is-running");
+          setFeedback("");
+
+          loaderFill.style.transition = "none";
+          loaderFill.style.width = "0%";
+
+          typeCommandIntoInput(cmdToShow, () => {
+            requestAnimationFrame(() => {
+              loaderFill.style.transition = "width 0.24s ease";
+              loaderFill.style.width = "100%";
+            });
+
+            setTimeout(() => {
+              Object.keys(pages).forEach((k) => {
+                pages[k].el.classList.toggle("is-active", k === pageKey);
+              });
+
+              navBtns.forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.page === pageKey);
+              });
+
+              currentPage = pageKey;
+              currentPathEl.textContent = target.path;
+              footerIndicator.textContent = `ACTIVE_VIEW: ${target.label}`;
+
+              target.el.querySelectorAll(".scramble-text").forEach((el) => {
+                if (typeof window.runScramble === "function") {
+                  window.runScramble(el);
+                }
+              });
+
+              window.scrollTo({ top: 0, behavior: "smooth" });
+
+              setTimeout(() => {
+                loaderFill.style.transition = "none";
+                loaderFill.style.width = "0%";
+                execBadge.textContent = "READY";
+                execBadge.classList.remove("is-running");
+                isTransitioning = false;
+              }, 160);
+            }, 220);
+          });
+        }
+
+        navBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navigateTo(btn.dataset.page, btn.dataset.cmd);
+          });
+        });
+
+        document.getElementById("logoHome").addEventListener("click", () => {
+          navigateTo("about", "cd ~/about");
+        });
+
+        document.querySelectorAll(".qc-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const targetKey = chip.dataset.run;
+            if (targetKey === "certs") {
+              navigateTo("certifications", chip.textContent.trim());
+            } else {
+              navigateTo(targetKey, chip.textContent.trim());
+            }
+          });
+        });
+
+        cliForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const raw = cliInput.value.trim();
+          if (!raw) return;
+
+          const lower = raw.toLowerCase();
+
+          if (lower === "help" || lower === "?") {
+            setFeedback("commands: about | works | skills | certs | logs | sushi | clear");
+            cliInput.value = "";
+            return;
+          }
+
+          if (lower === "clear") {
+            cliInput.value = "";
+            setFeedback("");
+            return;
+          }
+
+          if (lower === "sushi" || lower === "burst") {
+            if (typeof window.burstAllSushi === "function") {
+              navigateTo("about", raw);
+              setTimeout(() => window.burstAllSushi(), 260);
+              setFeedback("Launched all sushi!");
+            }
+            return;
+          }
+
+          if (lower.includes("about") || lower === "cd" || lower === "cd ~") {
+            navigateTo("about", raw);
+          } else if (lower.includes("work") || lower.startsWith("ls")) {
+            navigateTo("works", raw);
+          } else if (lower.includes("skill")) {
+            navigateTo("skills", raw);
+          } else if (lower.includes("cert")) {
+            navigateTo("certifications", raw);
+          } else if (lower.includes("log")) {
+            navigateTo("logs", raw);
+          } else {
+            setFeedback(`command not found: ${raw} (try 'help')`, true);
+          }
+        });
+
+        // メールコピー機能
+        const copyBtn = document.getElementById("copyEmailBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            navigator.clipboard?.writeText("k.kairi727@gmail.com").then(() => {
+              setFeedback("Copied k.kairi727@gmail.com to clipboard.");
+            }).catch(() => {
+              setFeedback("Email: k.kairi727@gmail.com");
+            });
+          });
+        }
+
+        window.navigateToPage = navigateTo;
+      })();
+
+      // =========================================================
+      // 3. ヒーローのタイピングローテーション
+      // =========================================================
       (function () {
         const roles = [
           "Python Developer",
           "Game Creator (Unity / pygame)",
           "Algorithm Enthusiast",
-          "OMUCT Student"
+          "OMUCT 3rd Year"
         ];
         const target = document.getElementById("roleTyping");
         let roleIndex = 0;
@@ -499,13 +790,15 @@
           }
           setTimeout(loop, isDeleting ? 35 : 70);
         }
-        setTimeout(loop, 600);
+        setTimeout(loop, 500);
       })();
 
-      // 3. スクランブルテキスト（暗号解読エフェクト）
+      // =========================================================
+      // 4. スクランブルテキスト
+      // =========================================================
       function runScramble(el) {
         const original = el.dataset.value || el.textContent;
-        const chars = "!<>-_\\/[]{}—=+*^?#0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const chars = "!<>-_\\/[]{}  =+*^?#0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         let iteration = 0;
         clearInterval(el._scrambleTimer);
 
@@ -524,14 +817,17 @@
             el.textContent = original;
           }
           iteration += 1 / 2;
-        }, 28);
+        }, 26);
       }
+      window.runScramble = runScramble;
 
       document.querySelectorAll(".scramble-text").forEach((el) => {
         el.addEventListener("pointerenter", () => runScramble(el));
       });
 
-      // 4. 寿司物理エンジン（公転・ホイール加速・クリック発射・重力バウンド・帰還）
+      // =========================================================
+      // 5. 寿司物理エンジン
+      // =========================================================
       (function () {
         const orbitZone = document.getElementById("sushiOrbitZone");
         const profileIcon = document.getElementById("profileIcon");
@@ -555,20 +851,26 @@
             vy: 0,
             rot: 0,
             vrot: 0,
-            mode: "orbit", // "orbit" | "free" | "return"
+            mode: "orbit",
             timer: 0
           };
         });
 
         function launchSushi(s, burst = false) {
           s.mode = "free";
-          s.timer = 190 + Math.random() * 60; // 約3〜4秒間バウンド後に帰還
-          const outAngle = burst ? s.angle + (Math.random() - 0.5) * 0.5 : Math.atan2(s.y, s.x) + (Math.random() - 0.5) * 0.9;
+          s.timer = 190 + Math.random() * 60;
+          const outAngle = burst
+            ? s.angle + (Math.random() - 0.5) * 0.5
+            : Math.atan2(s.y, s.x) + (Math.random() - 0.5) * 0.9;
           const speed = burst ? 9 + Math.random() * 7 : 7 + Math.random() * 6;
           s.vx = Math.cos(outAngle) * speed;
           s.vy = Math.sin(outAngle) * speed - 5;
           s.vrot = (Math.random() - 0.5) * 24;
         }
+
+        window.burstAllSushi = () => {
+          sushis.forEach((s) => launchSushi(s, true));
+        };
 
         sushis.forEach((s) => {
           s.el.addEventListener("pointerdown", (e) => {
@@ -578,7 +880,7 @@
         });
 
         profileIcon.addEventListener("dblclick", () => {
-          sushis.forEach((s) => launchSushi(s, true));
+          window.burstAllSushi();
         });
 
         orbitZone.addEventListener("pointerenter", () => {
@@ -602,7 +904,6 @@
         );
 
         function updatePhysics() {
-          // 回転速度と軌道半径の減衰・補間
           const targetVel = isHovered ? 0.001 : baseAngularVel;
           angularVel += (targetVel - angularVel) * 0.04;
           orbitRadius += (targetRadius - orbitRadius) * 0.1;
@@ -621,13 +922,12 @@
               s.y = targetY;
               s.rot *= 0.9;
             } else if (s.mode === "free") {
-              s.vy += 0.35; // 重力
+              s.vy += 0.35;
               s.vx *= 0.992;
               s.x += s.vx;
               s.y += s.vy;
               s.rot += s.vrot;
 
-              // 画面端でのバウンド判定
               const screenX = centerX + s.x;
               const screenY = centerY + s.y;
               const margin = 20;
@@ -657,7 +957,6 @@
                 s.mode = "return";
               }
             } else if (s.mode === "return") {
-              // 元の軌道位置へスプリング補間で帰還
               s.x += (targetX - s.x) * 0.12;
               s.y += (targetY - s.y) * 0.12;
               s.rot += (0 - s.rot) * 0.15;
@@ -677,7 +976,9 @@
         requestAnimationFrame(updatePhysics);
       })();
 
-      // 5. Works タグ絞り込み機能
+      // =========================================================
+      // 6. Works タグ絞り込み機能
+      // =========================================================
       (function () {
         const filterBtns = document.querySelectorAll(".filter-btn");
         const cards = document.querySelectorAll(".work-card");
@@ -713,7 +1014,6 @@
           btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
         });
 
-        // カード内のタグクリックでも絞り込み連動
         document.querySelectorAll(".tag-list li").forEach((tagEl) => {
           tagEl.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -724,7 +1024,9 @@
         });
       })();
 
-      // 6. 背景パーティクルネットワーク & 3層パララックス
+      // =========================================================
+      // 7. 背景パーティクルネットワーク & 3層パララックス
+      // =========================================================
       (function () {
         const canvas = document.getElementById("bgCanvas");
         const ctx = canvas.getContext("2d");
@@ -756,7 +1058,6 @@
         function animate() {
           ctx.clearRect(0, 0, width, height);
 
-          // パララックス平滑化
           smoothParallax.x += (normMouse.x - smoothParallax.x) * 0.06;
           smoothParallax.y += (normMouse.y - smoothParallax.y) * 0.06;
 
@@ -834,7 +1135,9 @@
         animate();
       })();
 
-      // 7. カードの3Dチルト＆スポットライト
+      // =========================================================
+      // 8. カードの3Dチルト＆スポットライト
+      // =========================================================
       document.querySelectorAll(".tilt-card").forEach((card) => {
         card.addEventListener("pointermove", (e) => {
           const rect = card.getBoundingClientRect();
@@ -853,45 +1156,6 @@
           card.style.transform = "";
         });
       });
-
-      // 8. スクロール出現（＋スクランブル発火）＆ナビハイライト
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              entry.target.querySelectorAll(".scramble-text").forEach((el) => runScramble(el));
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-      );
-      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll(".nav-link");
-      const progressBar = document.getElementById("scrollProgress");
-
-      window.addEventListener(
-        "scroll",
-        () => {
-          const scrollTop = window.scrollY;
-          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-          progressBar.style.width = `${docHeight > 0 ? (scrollTop / docHeight) * 100 : 0}%`;
-
-          let currentId = "";
-          sections.forEach((sec) => {
-            if (scrollTop >= sec.offsetTop - 180) {
-              currentId = sec.getAttribute("id");
-            }
-          });
-          navLinks.forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
-          });
-        },
-        { passive: true }
-      );
     </script>
   </body>
 </html>
