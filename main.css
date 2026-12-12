@@ -317,17 +317,6 @@ img {
   color: var(--accent-cyan);
 }
 
-.terminal-hint {
-  color: var(--text-muted);
-}
-
-.terminal-hint code {
-  color: var(--text-main);
-  background: rgba(255, 255, 255, 0.07);
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-
 .terminal-prompt-line {
   display: flex;
   align-items: center;
@@ -352,22 +341,6 @@ img {
   color: var(--text-main);
   font-family: var(--font-mono);
   font-size: 0.88rem;
-}
-
-.exec-badge {
-  font-size: 0.7rem;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: rgba(34, 197, 94, 0.14);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.35);
-  white-space: nowrap;
-}
-
-.exec-badge.is-running {
-  background: rgba(56, 189, 248, 0.16);
-  color: var(--accent-cyan);
-  border-color: rgba(56, 189, 248, 0.45);
 }
 
 .cmd-loader {
@@ -506,8 +479,46 @@ img {
 .hero-bio {
   color: var(--text-muted);
   font-size: 0.96rem;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   max-width: 560px;
+}
+
+/* わかりやすい導線ボタン */
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-main);
+  background: rgba(22, 27, 38, 0.9);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.jump-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cyan);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.jump-arrow {
+  color: var(--accent-cyan);
+  transition: transform 0.2s ease;
+}
+
+.jump-btn:hover .jump-arrow {
+  transform: translateX(3px);
 }
 
 /* About内統合 Contact */
@@ -516,7 +527,6 @@ img {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px 18px;
-  margin-bottom: 22px;
 }
 
 .about-contact-label {
@@ -596,35 +606,6 @@ img {
 
 .btn-ghost:hover {
   background-color: rgba(56, 189, 248, 0.16);
-}
-
-/* クイックコマンド誘導 */
-.quick-commands {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-}
-
-.qc-label {
-  color: var(--text-muted);
-}
-
-.qc-chip {
-  padding: 4px 10px;
-  border-radius: 5px;
-  background: rgba(17, 20, 28, 0.9);
-  border: 1px solid var(--border);
-  color: var(--accent-cyan);
-  cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.15s ease;
-}
-
-.qc-chip:hover {
-  border-color: var(--accent-cyan);
-  transform: translateY(-1px);
 }
 
 /* Profile Visual & Sushi Physics Orbit */
@@ -1077,36 +1058,6 @@ img {
   color: var(--text-muted);
 }
 
-/* Logs (新規追加) */
-.logs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.log-card {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.log-tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--accent-cyan);
-}
-
-.log-card h3 {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.log-card p {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-}
-
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -1128,12 +1079,6 @@ img {
 }
 
 /* Responsive */
-@media (max-width: 820px) {
-  .logs-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 768px) {
   .header-inner {
     flex-direction: column;
@@ -1144,10 +1089,6 @@ img {
   .nav {
     width: 100%;
     justify-content: flex-start;
-  }
-
-  .terminal-hint {
-    display: none;
   }
 
   .hero {
@@ -1170,8 +1111,8 @@ img {
     margin-right: auto;
   }
 
-  .hero-links,
-  .quick-commands {
+  .jump-links,
+  .hero-links {
     justify-content: center;
   }
 

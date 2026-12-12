@@ -54,15 +54,12 @@
           <button type="button" class="nav-btn" data-page="certifications" data-cmd="cat ~/certs.log">
             <span class="nav-idx">04</span>Certifications
           </button>
-          <button type="button" class="nav-btn" data-page="logs" data-cmd="tail -n 10 ~/logs.txt">
-            <span class="nav-idx">05</span>Logs
-          </button>
         </nav>
       </div>
     </header>
 
     <main class="container main-shell">
-      <!-- 常駐コマンドラインバー（クリック遷移と連動＋手打ちにも対応） -->
+      <!-- 常駐コマンドラインバー -->
       <section class="terminal-bar" aria-label="コマンドライン操作バー">
         <div class="terminal-bar-top">
           <div class="terminal-dots">
@@ -71,7 +68,6 @@
             <span class="dot green"></span>
           </div>
           <span class="terminal-path" id="currentPath">monad@omuct-3rd:~/about</span>
-          <span class="terminal-hint">タブクリック or <code>help</code> + Enter</span>
         </div>
 
         <form class="terminal-prompt-line" id="cliForm" autocomplete="off">
@@ -80,10 +76,9 @@
             type="text"
             id="cliInput"
             class="cli-input"
-            placeholder="about / works / skills / certs / logs / sushi / help"
+            placeholder="about / works / skills / certs / sushi / help"
             aria-label="コマンド入力"
           />
-          <span class="exec-badge" id="execBadge">READY</span>
         </form>
 
         <div class="cmd-loader" aria-hidden="true">
@@ -117,6 +112,22 @@
               Pythonを用いたデスクトップツール・Webアプリの実装やアルゴリズム開発、Unity (C#) によるゲーム制作に取り組んでいます。
             </p>
 
+            <!-- わかりやすいページ移動ボタン -->
+            <div class="jump-links" aria-label="主な項目へ移動">
+              <button type="button" class="jump-btn" data-jump="works" data-cmd="ls -la ~/works">
+                <span>作品を見る</span>
+                <span class="jump-arrow">→</span>
+              </button>
+              <button type="button" class="jump-btn" data-jump="skills" data-cmd="cat ~/skills.json">
+                <span>使用する言語</span>
+                <span class="jump-arrow">→</span>
+              </button>
+              <button type="button" class="jump-btn" data-jump="certifications" data-cmd="cat ~/certs.log">
+                <span>取得した資格</span>
+                <span class="jump-arrow">→</span>
+              </button>
+            </div>
+
             <!-- About内に統合したContact -->
             <div class="about-contact-box">
               <div class="about-contact-label">// CONTACT</div>
@@ -132,15 +143,6 @@
                   <span>Copy Email</span>
                 </button>
               </div>
-            </div>
-
-            <!-- クリックでコマンド遷移できるクイックボタン -->
-            <div class="quick-commands">
-              <span class="qc-label">Quick exec:</span>
-              <button type="button" class="qc-chip" data-run="works">ls ~/works</button>
-              <button type="button" class="qc-chip" data-run="skills">cat ~/skills.json</button>
-              <button type="button" class="qc-chip" data-run="certs">cat ~/certs.log</button>
-              <button type="button" class="qc-chip" data-run="logs">tail ~/logs.txt</button>
             </div>
           </div>
 
@@ -468,40 +470,6 @@
           </li>
         </ul>
       </section>
-
-      <!-- 05: Logs -->
-      <section id="page-logs" class="page-view" aria-label="Logs">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker scramble-text" data-value="DEV NOTES &amp; MEMOS">DEV NOTES &amp; MEMOS</span>
-            <h2 class="scramble-text" data-value="Logs">Logs</h2>
-          </div>
-          <span class="section-num">05</span>
-        </div>
-
-        <div class="logs-grid">
-          <article class="log-card tilt-card">
-            <div class="card-spotlight"></div>
-            <span class="log-tag">[STATUS // 3RD YEAR]</span>
-            <h3>高専3年目の現在地</h3>
-            <p>Pythonでのツール・ゲーム制作を軸にしつつ、Web系やマイコン・シミュレーションにも手を広げながら実験的な制作を継続中。</p>
-          </article>
-
-          <article class="log-card tilt-card">
-            <div class="card-spotlight"></div>
-            <span class="log-tag">[GAME &amp; SIM]</span>
-            <h3>ルールを少しズラす面白さ</h3>
-            <p>ランダムキーガードの「Souls Types」やコマンド入力アクション、時計の針の先端速度など、ちょっと変わった挙動や制約を作るのが好き。</p>
-          </article>
-
-          <article class="log-card tilt-card">
-            <div class="card-spotlight"></div>
-            <span class="log-tag">[OFFLINE / FIELD]</span>
-            <h3>コード以外の引き出し</h3>
-            <p>情報系でありながら危険物乙4やガス・アーク溶接などの資格も取得。机上の実装だけでなくリアルな現場・物理の感覚も大切にしている。</p>
-          </article>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -523,7 +491,7 @@
         const bootLines = [
           "[ OK ] Initializing MONAD_OS v3.0 (3rd Year Build)...",
           "[ OK ] Mounting user profile: MONAD JOKMA",
-          "[ OK ] Loading modules: about, works, skills, certs, logs",
+          "[ OK ] Loading modules: about, works, skills, certs",
           "[ OK ] Starting sushi physics daemon...",
           "[READY] Entering interactive shell."
         ];
@@ -585,25 +553,18 @@
             path: "monad@omuct-3rd:~/certs",
             defaultCmd: "cat ~/certs.log",
             label: "~/certs"
-          },
-          logs: {
-            el: document.getElementById("page-logs"),
-            path: "monad@omuct-3rd:~/logs",
-            defaultCmd: "tail -n 10 ~/logs.txt",
-            label: "~/logs"
           }
         };
 
         const navBtns = document.querySelectorAll(".nav-btn");
+        const jumpBtns = document.querySelectorAll(".jump-btn");
         const cliForm = document.getElementById("cliForm");
         const cliInput = document.getElementById("cliInput");
         const currentPathEl = document.getElementById("currentPath");
-        const execBadge = document.getElementById("execBadge");
         const loaderFill = document.getElementById("cmdLoaderFill");
         const feedbackEl = document.getElementById("cliFeedback");
         const footerIndicator = document.getElementById("footerPageIndicator");
 
-        let currentPage = "about";
         let isTransitioning = false;
 
         function setFeedback(msg, isError = false) {
@@ -633,10 +594,7 @@
           isTransitioning = true;
           const cmdToShow = customCmdText || target.defaultCmd;
 
-          execBadge.textContent = "RUNNING";
-          execBadge.classList.add("is-running");
           setFeedback("");
-
           loaderFill.style.transition = "none";
           loaderFill.style.width = "0%";
 
@@ -655,7 +613,6 @@
                 btn.classList.toggle("active", btn.dataset.page === pageKey);
               });
 
-              currentPage = pageKey;
               currentPathEl.textContent = target.path;
               footerIndicator.textContent = `ACTIVE_VIEW: ${target.label}`;
 
@@ -670,8 +627,6 @@
               setTimeout(() => {
                 loaderFill.style.transition = "none";
                 loaderFill.style.width = "0%";
-                execBadge.textContent = "READY";
-                execBadge.classList.remove("is-running");
                 isTransitioning = false;
               }, 160);
             }, 220);
@@ -684,19 +639,14 @@
           });
         });
 
-        document.getElementById("logoHome").addEventListener("click", () => {
-          navigateTo("about", "cd ~/about");
+        jumpBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navigateTo(btn.dataset.jump, btn.dataset.cmd);
+          });
         });
 
-        document.querySelectorAll(".qc-chip").forEach((chip) => {
-          chip.addEventListener("click", () => {
-            const targetKey = chip.dataset.run;
-            if (targetKey === "certs") {
-              navigateTo("certifications", chip.textContent.trim());
-            } else {
-              navigateTo(targetKey, chip.textContent.trim());
-            }
-          });
+        document.getElementById("logoHome").addEventListener("click", () => {
+          navigateTo("about", "cd ~/about");
         });
 
         cliForm.addEventListener("submit", (e) => {
@@ -707,7 +657,7 @@
           const lower = raw.toLowerCase();
 
           if (lower === "help" || lower === "?") {
-            setFeedback("commands: about | works | skills | certs | logs | sushi | clear");
+            setFeedback("about | works | skills | certs | sushi | clear");
             cliInput.value = "";
             return;
           }
@@ -735,21 +685,18 @@
             navigateTo("skills", raw);
           } else if (lower.includes("cert")) {
             navigateTo("certifications", raw);
-          } else if (lower.includes("log")) {
-            navigateTo("logs", raw);
           } else {
-            setFeedback(`command not found: ${raw} (try 'help')`, true);
+            setFeedback(`command not found: ${raw}`, true);
           }
         });
 
-        // メールコピー機能
         const copyBtn = document.getElementById("copyEmailBtn");
         if (copyBtn) {
           copyBtn.addEventListener("click", () => {
             navigator.clipboard?.writeText("k.kairi727@gmail.com").then(() => {
-              setFeedback("Copied k.kairi727@gmail.com to clipboard.");
+              setFeedback("Copied: k.kairi727@gmail.com");
             }).catch(() => {
-              setFeedback("Email: k.kairi727@gmail.com");
+              setFeedback("k.kairi727@gmail.com");
             });
           });
         }
